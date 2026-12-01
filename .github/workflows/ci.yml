@@ -38,7 +38,7 @@ jobs:
 
   python:
     name: Python ${{ matrix.python }} on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -47,6 +47,11 @@ jobs:
         include:
           - os: ubuntu-latest
             python: "3.11"
+          # The current ubuntu-latest image has no Python 3.9 build, so 3.9
+          # runs on the previous LTS image. The job name stays the same.
+          - os: ubuntu-latest
+            python: "3.9"
+            runner: ubuntu-24.04
     defaults:
       run:
         shell: bash
